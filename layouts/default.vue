@@ -6,7 +6,8 @@
     </ClientOnly>
     <a href="#main" class="skip-link">Skip to content</a>
     <AppHeader />
-    <PromoBanner />
+    <!-- Promo banner disabled: Spring Special expired 30 Nov 2026.
+         Re-enable <PromoBanner /> here for a future offer. -->
     <main id="main">
       <slot />
     </main>

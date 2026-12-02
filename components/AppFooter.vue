@@ -11,8 +11,8 @@
         <NuxtLink to="/contact">Contact</NuxtLink>
       </div>
       <div class="footer-group">
-        <strong class="footer-heading">Promotions</strong>
-        <NuxtLink to="/promotions" class="footer-promo-link">Spring Special — 33% Off</NuxtLink>
+        <strong class="footer-heading">Offers</strong>
+        <NuxtLink to="/promotions" class="footer-promo-link">Watch this space</NuxtLink>
       </div>
       <div class="footer-group">
         <strong class="footer-heading">Legal</strong>
