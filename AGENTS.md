@@ -2,24 +2,26 @@
 
 ## CRITICAL: Git Remote & Branch
 
-- **Current branch**: `dev` (push here to trigger CI)
-- **Remote**: `origin` (GitHub: `https://github.com/NemesisGuy/nemesisnet.git`)
-- **CI triggers on push to `dev` or `master`**
-- **Deploy command**: `git push origin dev`
+- **Local branch**: `dev` (local development on :3002 only — pushes to `dev` deploy NOTHING)
+- **Staging branch**: `staging` (push here to trigger staging CI → staging VM .34, stack 130)
+- **Prod branch**: `master` (push here to trigger prod CI → prod VM .33, stack 32)
+- **Remotes**: `origin` (GitHub: `https://github.com/NemesisGuy/nemesisnet.git`, syncs to `gitea` Woodpecker forge)
+- **CI triggers**: staging deploy on push to `staging`; prod deploy on push to `master`
 
 ```bash
-# Quick deploy:
-git add -A && git commit -m "your message" && git push origin dev
+# Promote local dev work to staging (this is what deploys the staging VM):
+git checkout staging && git merge dev && git push origin staging
 ```
 
 ## CRITICAL: Auto-Ship Completed Work (Do Not Ask)
 
-When a task is complete and verified (build passes), **commit, push to `dev`, merge to `master`, push `master`, and return to `dev` — without asking the user first.** The user has confirmed this is the standing workflow. Only ask before shipping if the build fails or files contain secrets/API keys.
+When a task is complete and verified (build passes), **commit on `dev`, promote `dev`→`staging`, push `staging`, verify the staging deployment is live, then merge `staging`→`master`, push `master`, and return to `dev` — without asking.** Never merge to `master` before staging is verified live, and never push `dev` expecting a deploy (`dev` deploys nothing). Only ask before shipping if the build fails or files contain secrets/API keys.
 
 ```bash
-# Standing ship flow (run automatically after verified work):
-git add -A && git commit -m "your message" && git push origin dev
-git checkout master && git merge dev && git push origin master && git checkout dev
+# Standing flow (run automatically after verified work):
+git checkout staging && git merge dev && git push origin staging
+# verify https://nemesisnet-staging.nemesisnet.co.za serves the new build, then:
+git checkout master && git merge staging && git push origin master && git checkout dev
 ```
 
 - Use `NemesisGuy@users.noreply.github.com` as the git email.
