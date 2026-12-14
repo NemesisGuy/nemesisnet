@@ -1,9 +1,9 @@
 version: "3.9"
 
 services:
-  nemesisnet-dev:
-    image: nemesisguy/nemesisnet:dev
-    container_name: nemesisnet-dev
+  nemesisnet-staging:
+    image: nemesisguy/nemesisnet:staging
+    container_name: nemesisnet-staging
     restart: unless-stopped
     ports:
       - "9114:3000"
@@ -12,3 +12,4 @@ services:
       - TURNSTILE_SITE_KEY=${TURNSTILE_SITE_KEY}
       - TURNSTILE_SECRET_KEY=${TURNSTILE_SECRET_KEY}
       - GEMMA_API_KEY=${GEMMA_API_KEY}
+      - NUXT_PUBLIC_NO_INDEX=true
