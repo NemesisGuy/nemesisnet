@@ -24,7 +24,7 @@ steps:
       - /var/run/docker.sock:/var/run/docker.sock
     when:
       event: [push, tag, manual]
-      branch: dev
+      branch: staging
 
   build-and-push-prod:
     image: docker:27
@@ -110,7 +110,7 @@ steps:
         from_secret: GEMMA_API_KEY
     when:
       event: [push, tag, manual]
-      branch: dev
+      branch: staging
 
   deploy-prod:
     image: alpine

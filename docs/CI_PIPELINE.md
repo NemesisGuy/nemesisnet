@@ -123,7 +123,7 @@ npm run dev
 ### CI Deployment (Dev)
 1. Push to dev branch
 2. Woodpecker triggers pipeline
-3. Lint → Build → Docker Build & Push → Deploy to dev stack (82)
+3. Lint → Build → Docker Build & Push (staging) → Deploy to staging stack (130, endpoint 4)
 
 ### CI Deployment (Prod)
 1. Push to master branch
@@ -133,7 +133,7 @@ npm run dev
 ### Manual Deploy
 ```bash
 git commit --allow-empty -m "trigger deploy"
-git push origin dev
+git push origin staging
 ```
 
 ## Troubleshooting
@@ -162,8 +162,8 @@ git push origin dev
 ### Deploy Failures
 
 **Portainer API returns 400**
-- Verify stack ID is correct (82 for dev, 32 for prod)
-- Check endpointId is correct (3)
+- Verify stack ID is correct (130 for staging, 32 for prod)
+- Check endpointId is correct (4 for staging, 3 for prod)
 - Ensure JSON payload is valid
 
 **Container not updating**
@@ -201,7 +201,7 @@ Access via Woodpecker UI:
 ### Quick Rollback (Previous Image)
 ```bash
 # Find previous SHA
-docker images nemesisguy/nemesisnet --format "{{.Tag}}" | grep -v dev
+docker images nemesisguy/nemesisnet --format "{{.Tag}}" | grep -v staging
 
 # Pull and redeploy
 docker pull nemesisguy/nemesisnet:<previous-sha>
@@ -212,7 +212,7 @@ docker pull nemesisguy/nemesisnet:<previous-sha>
 ```bash
 # Revert to previous commit
 git revert HEAD
-git push origin dev
+git push origin staging
 ```
 
 ## Security Considerations
