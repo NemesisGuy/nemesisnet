@@ -92,8 +92,8 @@ steps:
               {"name": "NUXT_PUBLIC_NO_INDEX", "value": "true"}
             ]
           }')
-        curl -s -w "%{http_code}" \
-          -X PUT "https://portainer.nemesisnet.co.za/api/stacks/82?endpointId=3" \
+        curl --fail-with-body -sS -w "\nHTTP %{http_code}\n" \
+          -X PUT "https://portainer.nemesisnet.co.za/api/stacks/130?endpointId=4" \
           -H "X-API-Key: $${PORTAINER_API_KEY}" \
           -H "Content-Type: application/json" \
           -d "$PAYLOAD"
@@ -150,7 +150,7 @@ steps:
               {"name": "GEMMA_API_KEY", "value": $gemma}
             ]
           }')
-        curl -s -w "%{http_code}" \
+        curl --fail-with-body -sS -w "\nHTTP %{http_code}\n" \
           -X PUT "https://portainer.nemesisnet.co.za/api/stacks/32?endpointId=3" \
           -H "X-API-Key: $${PORTAINER_API_KEY}" \
           -H "Content-Type: application/json" \
