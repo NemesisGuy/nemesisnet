@@ -1,5 +1,5 @@
 steps:
-  build-and-push:
+  build-and-push-staging:
     image: docker:27
     pull: true
     commands:
@@ -11,20 +11,21 @@ steps:
       - NUXT_PUBLIC_BUILD_ID="v$(date +%Y.%m.%d)-$(git rev-parse --short HEAD)" npm run build
       - echo "Building Docker image..."
       - echo $${DOCKER_PASSWORD} | docker login -u $${DOCKER_USERNAME} --password-stdin
-      - docker build --no-cache -t nemesisguy/nemesisnet:dev .
-      - docker push nemesisguy/nemesisnet:dev
+      - docker build -t nemesisguy/nemesisnet:staging .
+      - docker push nemesisguy/nemesisnet:staging
     environment:
       DOCKER_USERNAME:
         from_secret: DOCKER_USERNAME
       DOCKER_PASSWORD:
         from_secret: DOCKER_PASSWORD
       NUXT_PUBLIC_NO_INDEX: "true"
+      NODE_OPTIONS: "--max-old-space-size=512"
       PUPPETEER_SKIP_DOWNLOAD: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     when:
       event: [push, tag, manual]
-      branch: dev
+      branch: staging
 
   build-and-push-prod:
     image: docker:27
@@ -38,13 +39,14 @@ steps:
       - NUXT_PUBLIC_BUILD_ID="v$(date +%Y.%m.%d)-$(git rev-parse --short HEAD)" npm run build
       - echo "Building and pushing prod Docker image..."
       - echo $${DOCKER_PASSWORD} | docker login -u $${DOCKER_USERNAME} --password-stdin
-      - docker build --no-cache -t nemesisguy/nemesisnet:latest .
+      - docker build -t nemesisguy/nemesisnet:latest .
       - docker push nemesisguy/nemesisnet:latest
     environment:
       DOCKER_USERNAME:
         from_secret: DOCKER_USERNAME
       DOCKER_PASSWORD:
         from_secret: DOCKER_PASSWORD
+      NODE_OPTIONS: "--max-old-space-size=512"
       PUPPETEER_SKIP_DOWNLOAD: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -52,7 +54,7 @@ steps:
       event: [push, tag, manual]
       branch: master
 
-  deploy:
+  deploy-staging:
     image: alpine
     commands:
       - apk add --no-cache curl jq
@@ -60,9 +62,9 @@ steps:
         cat > /tmp/compose.yml << 'EOF'
         version: "3.9"
         services:
-          nemesisnet-dev:
-            image: nemesisguy/nemesisnet:dev
-            container_name: nemesisnet-dev
+          nemesisnet-staging:
+            image: nemesisguy/nemesisnet:staging
+            container_name: nemesisnet-staging
             restart: unless-stopped
             ports:
               - "9114:3000"
@@ -92,8 +94,8 @@ steps:
               {"name": "NUXT_PUBLIC_NO_INDEX", "value": "true"}
             ]
           }')
-        curl -s -w "%{http_code}" \
-          -X PUT "https://portainer.nemesisnet.co.za/api/stacks/82?endpointId=3" \
+        curl --fail-with-body -sS -w "\nHTTP %{http_code}\n" \
+          -X PUT "https://portainer.nemesisnet.co.za/api/stacks/130?endpointId=4" \
           -H "X-API-Key: $${PORTAINER_API_KEY}" \
           -H "Content-Type: application/json" \
           -d "$PAYLOAD"
@@ -110,7 +112,7 @@ steps:
         from_secret: GEMMA_API_KEY
     when:
       event: [push, tag, manual]
-      branch: dev
+      branch: staging
 
   deploy-prod:
     image: alpine
@@ -150,7 +152,7 @@ steps:
               {"name": "GEMMA_API_KEY", "value": $gemma}
             ]
           }')
-        curl -s -w "%{http_code}" \
+        curl --fail-with-body -sS -w "\nHTTP %{http_code}\n" \
           -X PUT "https://portainer.nemesisnet.co.za/api/stacks/32?endpointId=3" \
           -H "X-API-Key: $${PORTAINER_API_KEY}" \
           -H "Content-Type: application/json" \
