@@ -2,6 +2,7 @@ steps:
   build-and-push-staging:
     image: docker:27
     pull: true
+    timeout: 180m
     commands:
       - echo "Installing Node.js and Git..."
       - apk add --no-cache nodejs npm git
@@ -19,7 +20,7 @@ steps:
       DOCKER_PASSWORD:
         from_secret: DOCKER_PASSWORD
       NUXT_PUBLIC_NO_INDEX: "true"
-      NODE_OPTIONS: "--max-old-space-size=2048"
+      NODE_OPTIONS: "--max-old-space-size=1024"
       PUPPETEER_SKIP_DOWNLOAD: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -46,7 +47,7 @@ steps:
         from_secret: DOCKER_USERNAME
       DOCKER_PASSWORD:
         from_secret: DOCKER_PASSWORD
-      NODE_OPTIONS: "--max-old-space-size=2048"
+      NODE_OPTIONS: "--max-old-space-size=1024"
       PUPPETEER_SKIP_DOWNLOAD: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
