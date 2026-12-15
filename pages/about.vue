@@ -18,10 +18,10 @@
         <div class="founder-grid">
           <div class="founder-photo">
             <img src="/images/about/founder.webp" alt="Peter Buckingham" class="founder-img" loading="lazy">
-            <p class="photo-caption">Systems architect &amp; founder of NemesisNet, based in Cape Town.</p>
+            <p class="photo-caption">Platform Engineer &amp; Founder of NemesisNet, based in Cape Town.</p>
           </div>
           <div class="founder-bio">
-            <p>NemesisNet is run by <strong>Peter Buckingham</strong> — a systems architect based in Cape Town, South Africa, with an <strong>Advanced Diploma in ICT in Applications Development (NQF 7) from CPUT</strong> (Cape Peninsula University of Technology) — the BTech-equivalent qualification — completed with 2 distinctions. He pairs structured engineering education with years of hands-on, self-directed building — a combination that lets him bridge theory and production practice.</p>
+            <p>NemesisNet is run by <strong>Peter Buckingham</strong> — a platform engineer based in Cape Town, South Africa, with an <strong>Advanced Diploma in ICT in Applications Development (NQF 7) from CPUT</strong> (Cape Peninsula University of Technology) — the BTech-equivalent qualification — completed with 2 distinctions. He pairs structured engineering education with years of hands-on, self-directed building — a combination that lets him bridge theory and production practice.</p>
             <p>His specialization in <strong>text-to-speech and speech-to-text (STT) infrastructure dates back to 2013</strong> — years before TTS became an industry trend. He was building voice-synthesis and transcription pipelines that ran on constrained hardware with minimal latency while most of the industry still treated speech as a research problem. That decade-plus of low-level audio and inference work is the foundation behind the speech products NemesisNet ships today.</p>
             <p>What sets Peter apart is the <strong>self-sufficiency angle</strong>: he doesn't just architect systems, he runs them. His <strong>self-hosted rack homelab</strong> serves as the production backbone for NemesisNet's own products — the systems showcased on this site run on hardware he physically owns, configures, and maintains. This isn't cloud-only theory; it's infrastructure practice grounded in real hardware management, rack networking, power planning, and the kind of operational awareness that only comes from being the person who gets paged at 3 AM.</p>
             <p>All NemesisNet engagements leverage this hands-on infrastructure expertise. Peter leads architecture decisions, code reviews, and deployment strategy — ensuring every project benefits from production-grade engineering, not just development aesthetics.</p>
@@ -173,7 +173,7 @@ useHead({
   meta: [
     { name: 'description', content: 'About NemesisNet — AI infrastructure, platform engineering, and full-stack development by Peter Buckingham. Based in Cape Town, South Africa.' },
     { property: 'og:title', content: 'About | NemesisNet' },
-    { property: 'og:description', content: 'Systems architect specializing in AI infrastructure, TTS pipelines, and production full-stack platforms. Based in Cape Town, South Africa.' },
+    { property: 'og:description', content: 'Platform engineer specializing in AI infrastructure, TTS pipelines, and production full-stack platforms. Based in Cape Town, South Africa.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://nemesisnet.co.za/about' },
     { property: 'og:image', content: 'https://nemesisnet.co.za/images/brand/Nemesis_Logo_Icon.png' },
@@ -192,11 +192,11 @@ useHead({
         '@type': 'Person',
         '@id': 'https://nemesisnet.co.za/#person',
         'name': 'Peter Buckingham',
-        'jobTitle': 'Systems Architect & Engineer',
+        'jobTitle': 'Platform Engineer',
         'worksFor': { '@type': 'Organization', 'name': 'NemesisNet', 'url': 'https://nemesisnet.co.za' },
         'url': 'https://nemesisnet.co.za/about',
         'image': 'https://nemesisnet.co.za/images/brand/Nemesis_Logo_Icon.png',
-        'description': 'Systems architect in AI infrastructure, STT/TTS pipelines, and production platforms. Advanced Diploma in ICT (NQF 7, BTech-equivalent), CPUT.',
+        'description': 'Platform engineer in AI infrastructure, STT/TTS pipelines, and production platforms. Advanced Diploma in ICT (NQF 7, BTech-equivalent), CPUT.',
           'knowsAbout': ['Python', 'Spring Boot', 'Vue 3', 'Docker', 'AI Infrastructure', 'TTS', 'STT', 'Speech-to-Text', 'MCP', 'PostgreSQL', 'Redis', 'Kubernetes', 'CI/CD', 'Linux Systems Administration'],
         'alumniOf': {
           '@type': 'EducationalOrganization',
